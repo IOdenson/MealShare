@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if edit_mode %}
+Edit Meal Plan - MealShare
+{% else %}
+Create Meal Plan - MealShare
+{% endif %}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mealplan-container">
+
+    {% if edit_mode %}
+        <h2>Edit Meal Plan</h2>
+    {% else %}
+        <h2>Create Meal Plan</h2>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+
+    <form method="POST" class="mealplan-form">
+
+        <label for="name">
+            Meal Plan Name
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            maxlength="100"
+            value="{% if edit_mode and mealplan %}{{ mealplan[2] }}{% endif %}"
+            required>
+
+        <label for="description">
+            Description
+        </label>
+
+        <textarea
+            id="description"
+            name="description"
+            maxlength="500"
+            rows="4">{% if edit_mode and mealplan and mealplan[3] %}{{ mealplan[3] }}{% endif %}</textarea>
+
+        <label for="start_date">
+            Start Date
+        </label>
+
+        <input
+            type="date"
+            id="start_date"
+            name="start_date"
+            value="{% if edit_mode and mealplan %}{{ mealplan[4] }}{% endif %}"
+            required>
+
+
+        <label for="end_date">
+            End Date
+        </label>
+
+        <input
+            type="date"
+            id="end_date"
+            name="end_date"
+            value="{% if edit_mode and mealplan %}{{ mealplan[5] }}{% endif %}"
+            required>
+
+
+        <label class="checkbox-label">
+
+            <input
+                type="checkbox"
+                name="is_public"
+                {% if edit_mode and mealplan and mealplan[6] %}
+                    checked
+                {% endif %}>
+
+            Make this meal plan public
+
+        </label>
+
+
+        <div class="form-actions">
+
+            <button type="submit">
+                {% if edit_mode %}
+                    Save Changes
+                {% else %}
+                    Create Meal Plan
+                {% endif %}
+            </button>
+
+            <a
+                href="{{ url_for('mealplans') }}"
+                class="button-link">
+            
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

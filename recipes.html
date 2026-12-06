@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}
+Recipes - MealShare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="recipes-container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>Browse Recipes</h2>
+
+            <p>
+                Browse available recipes or search by recipe title, description, or cuisine.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('create_recipe') }}"
+            class="button-link">
+        
+            Create Recipe
+        
+        </a>
+
+    </div>
+
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search by title, description, or cuisine">
+
+        <button type="submit">
+            Search
+        </button>
+
+        {% if search %}
+            <a href="{{ url_for('recipes') }}" class="button-link">
+                Clear Search
+            </a>
+        {% endif %}
+
+    </form>
+
+    {% if error %}
+
+        <p class="error">
+            {{ error }}
+        </p>
+
+    {% elif recipes %}
+
+        <div class="recipe-list">
+
+            {% for recipe in recipes %}
+
+                <div class="recipe-card">
+
+                    <h3>
+                        {{ recipe[1] }}
+                    </h3>
+
+                    <p>
+                        {{ recipe[2] }}
+                    </p>
+
+                    <div class="recipe-summary">
+
+                        <span>
+                            <strong>Cuisine:</strong>
+                            {{ recipe[5] }}
+                        </span>
+
+                        <span>
+                            <strong>Servings:</strong>
+                            {{ recipe[4] }}
+                        </span>
+
+                        {% if recipe[3] is not none %}
+                            <span>
+                                <strong>Cook Time:</strong>
+                                {{ recipe[3] }} minutes
+                            </span>
+                        {% endif %}
+
+                        {% if recipe[7] is not none %}
+                            <span>
+                                <strong>Calories:</strong>
+                                {{ recipe[7] }}
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if recipe[6] %}
+
+                        <p>
+                            <strong>Dietary Tags:</strong>
+                            {{ recipe[6] }}
+                        </p>
+
+                    {% endif %}
+
+
+                    <p>
+                        <strong>Created by:</strong>
+                        {{ recipe[9] }}
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('recipe_detail', recipe_id=recipe[0]) }}"
+                        class="button-link">
+
+                        View Recipe
+                    
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        
+        {% if search %}
+
+            <p>
+                No recipes found matching "{{ search }}".
+            </p>
+
+        {% else %}
+
+            <p>
+                No recipes have been posted yet.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

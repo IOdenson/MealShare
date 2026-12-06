@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}
+Meal Plans - MealShare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mealplan-container">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Meal Plans</h2>
+
+            <p>
+                Create your own plans or browse public meal plans.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('create_mealplan') }}"
+            class="button-link">
+        
+            Create Meal Plan
+        </a>
+
+    </div>
+
+    {% if error %}
+
+        <p class="error">
+            {{ error }}
+        </p>
+
+    {% endif %}
+
+    <section class="mealplan-section">
+
+        <h3>My Meal Plans</h3>
+
+        {% if my_plans %}
+
+            {% for plan in my_plans %}
+
+                <div class="mealplan-card">
+
+                    <h4>{{ plan[1] }}</h4>
+
+                    {% if plan[2] %}
+                        <p>{{ plan[2] }}</p>
+                    {% endif %}
+
+                    <p>
+                        {{ plan[3] }} through {{ plan[4] }}
+                    </p>
+
+                    <p>
+                        {% if plan[5] %}
+                            Public
+                        {% else %}
+                            Private
+                        {% endif %}
+                    </p>
+
+                    <a
+                        href="{{ url_for('mealplan_detail', mealplan_id=plan[0]) }}"
+                        class="button-link">
+                    
+                        View Plan
+                    </a>
+
+                </div>
+            
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                You have not created any meal plans yet.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="mealplan-section">
+
+        <h3>Public Meal Plans</h3>
+
+        {% if public_plans %}
+
+            {% for plan in public_plans %}
+
+                <div class="mealplan-card">
+
+                    <h4>{{ plan[1] }}</h4>
+
+                    {% if plan[2] %}
+                        <p>{{ plan[2] }}</p>
+                    {% endif %}
+
+                    <p>
+                        {{ plan[3] }} through {{ plan[4] }}
+                    </p>
+
+                    <p>
+                        Created by <strong>{{ plan[5] }}</strong>
+                    </p>
+
+                    <a
+                        href="{{ url_for('mealplan_detail', mealplan_id=plan[0]) }}"
+                        class="button-link">
+                    
+                        View Plan
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                No public meal plans are currently available.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

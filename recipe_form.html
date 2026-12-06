@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if edit_mode %}
+Edit Recipe - MealShare
+{% else %}
+Create Recipe - MealShare
+{% endif %}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="recipe-form-container">
+
+    <div class="page-header">
+
+        <div>
+            {% if edit_mode %}
+
+                <h2>Edit Recipe</h2>
+
+                <p>
+                    Update the recipe information and ingredients below.
+                </p>
+
+            {% else %}
+
+                <h2>Create Recipe</h2>
+
+                <p>
+                    Enter the recipe information and ingredients below.
+                </p>
+
+            {% endif %}
+        </div>
+
+    </div>
+
+    {% if error %}
+        <p class="error">
+            {{ error }}
+        </p>
+    {% endif %}
+
+
+    <form method="POST" class="recipe-form">
+
+        <section>
+
+            <h3>Basic Information</h3>
+
+            <label for="title">
+                Recipe Title
+            </label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                maxlength="100"
+                value="{% if edit_mode and recipe %}{{ recipe[2] }}{% endif %}"
+                required>
+
+            <label for="description">
+                Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                maxlength="500"
+                rows="4"
+                required>{% if edit_mode and recipe %}{{ recipe[3] }}{% endif %}</textarea>
+
+            <label for="cuisine">
+                Cuisine
+            </label>
+
+            <input
+                type="text"
+                id="cuisine"
+                name="cuisine"
+                maxlength="50"
+                value="{% if edit_mode and recipe %}{{ recipe[7] }}{% endif %}"
+                required>
+
+            <label for="cook_time">
+                Cook Time (minutes)
+            </label>
+
+            <input
+                type="number"
+                id="cook_time"
+                name="cook_time"
+                min="0"
+                value="{% if edit_mode and recipe and recipe[5] is not none %}{{ recipe[5] }}{% endif %}">
+
+            <label for="servings">
+                Servings
+            </label>
+
+            <input
+                type="number"
+                id="servings"
+                name="servings"
+                min="1"
+                value="{% if edit_mode and recipe %}{{ recipe[6] }}{% endif %}"
+                required>
+
+            <label for="dietary_tags">
+                Dietary Tags
+            </label>
+
+            <input
+                type="text"
+                id="dietary_tags"
+                name="dietary_tags"
+                maxlength="255"
+                value="{% if edit_mode and recipe and recipe[8] %}{{ recipe[8] }}{% endif %}"
+                placeholder="Example: vegetarian, gluten-free">
+
+        </section>
+
+
+        <section>
+
+            <h3>Nutrition Per Serving</h3>
+
+            <p>
+                Nutrition information is optional.
+            </p>
+
+            <div class="nutrition-grid">
+
+                <div>
+                    <label for="calories">
+                        Calories
+                    </label>
+
+                    <input
+                        type="number"
+                        id="calories"
+                        name="calories"
+                        min="0"
+                        value="{% if edit_mode and recipe and recipe[9] is not none %}{{ recipe[9] }}{% endif %}">
+                </div>
+
+                <div>
+                    <label for="protein">
+                        Protein (g)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="protein"
+                        name="protein"
+                        min="0"
+                        step="0.01"
+                        value="{% if edit_mode and recipe and recipe[10] is not none %}{{ recipe[10] }}{% endif %}">
+                </div>
+
+                <div>
+                    <label for="fats">
+                        Fats (g)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="fats"
+                        name="fats"
+                        min="0"
+                        step="0.01"
+                        value="{% if edit_mode and recipe and recipe[11] is not none %}{{ recipe[11] }}{% endif %}">
+                </div>
+
+                <div>
+                    <label for="carbs">
+                        Carbs (g)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="carbs"
+                        name="carbs"
+                        min="0"
+                        step="0.01"
+                        value="{% if edit_mode and recipe and recipe[12] is not none %}{{ recipe[12] }}{% endif %}">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section>
+
+            <h3>Ingredients</h3>
+
+            <p>
+                Enter at least one ingredient. Unused rows can be left blank.
+            </p>
+
+            <div class="ingredient-form-header">
+                <span>Name</span>
+                <span>Category</span>
+                <span>Quantity</span>
+                <span>Unit</span>
+            </div>
+
+            {% for number in range(1, 6) %}
+
+                {% set ingredient =
+                    existing_ingredients[number - 1]
+                    if edit_mode and number <= existing_ingredients|length
+                    else none
+                %}
+
+                <div class="ingredient-form-row">
+
+                    <input
+                        type="text"
+                        name="ingredient_name_{{ number }}"
+                        maxlength="100"
+                        placeholder="Ingredient"
+                        value="{% if ingredient %}{{ ingredient[0] }}{% endif %}">
+
+                    <select
+                        name="ingredient_category_{{ number }}">
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        {% for category in ingredient_categories %}
+
+                            <option 
+                                value="{{ category }}"
+                                {% if ingredient and ingredient[1] == category %}
+                                    selected
+                                {% endif %}>
+
+                                {{ category }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <input
+                        type="number"
+                        name="ingredient_quantity_{{ number }}"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Quantity"
+                        value="{% if ingredient %}{{ ingredient[2] }}{% endif %}">
+
+                    <input
+                        type="text"
+                        name="ingredient_unit_{{ number }}"
+                        maxlength="30"
+                        placeholder="cups, tbsp, g, etc."
+                        value="{% if ingredient %}{{ ingredient[3] }}{% endif %}">
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <section>
+
+            <h3>Instructions</h3>
+
+            <textarea
+                id="instructions"
+                name="instructions"
+                rows="10"
+                placeholder="Enter the recipe instructions..."
+                required>{% if edit_mode and recipe %}{{ recipe[4] }}{% endif %}</textarea>
+
+        </section>
+
+        <div class="form-actions">
+
+            <button type="submit">
+                {% if edit_mode %}
+                    Save Changes
+                {% else %}
+                    Create Recipe
+                {% endif %}
+            </button>
+
+            <a
+                href="{{ url_for('recipes') }}"
+                class="button-link">
+
+                Cancel
+            
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

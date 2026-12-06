@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home - MealShare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="home-container">
+
+    <h2>Welcome, {{ name }}!</h2>
+
+    <p>
+        Browse recipes, save your favorites, rate recipes, and create meal plans.
+    </p>
+
+
+    <div class="home-actions">
+
+        <a href="{{ url_for('recipes') }}" class="button-link">
+            Browse Recipes
+        </a>
+
+        <a href="{{ url_for('create_recipe') }}" class="button-link">
+            Create Recipe
+        </a>
+
+        <a href="{{ url_for('my_recipes') }}" class="button-link">
+            My Recipes
+        </a>
+
+        <a href="{{ url_for('saved_recipes') }}" class="button-link">
+            Saved Recipes
+        </a>
+
+        <a href="{{ url_for('mealplans') }}" class="button-link">
+            Meal Plans
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
